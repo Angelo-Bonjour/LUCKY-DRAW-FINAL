@@ -153,7 +153,7 @@
   const wrap = document.getElementById('logoEndWrap');
   if(!gift || !wrap) return;
   const r = gift.getBoundingClientRect();
-  const below = r.bottom + window.scrollY + 0; // 0px below box
+  const below = r.bottom + window.scrollY + 3; // 3px below box
   wrap.style.top = below + 'px';
  }
  function placeAll(){ placeLogoTop(); placeLogoEnd(); }
@@ -238,37 +238,36 @@
  try{ clap.currentTime=0; clap.play(); }catch(e){}
  renderEntries(); renderWinners(); updateLuckySelected(); disableControls(false); drawing=false; placeAll();
  }
- // --- TRIPLE-POP CONFETTI ---
- // Three pops in quick succession; each pop fires two bursts simultaneously (left & right).
+ // --- HEAVIER, WIDER TRIPLE-POP CONFETTI ---
  function burstConfetti(){
   const c = confetti.create(undefined, { resize: true, useWorker: true });
   const POPS = 3;            // number of pops
-  const DELAY = 130;         // gap between pops (ms)
-  const COUNT = 220;         // particles per burst (left OR right)
-  const VEL = 62;            // initial velocity
-  const SPREAD = 70;         // explosion spread
-  const SCALAR = 1.05;       // particle size multiplier
+  const DELAY = 120;         // gap between pops (ms)
+  const COUNT = 260;         // particles per burst (left OR right)
+  const VEL = 64;            // initial velocity
+  const SPREAD = 95;         // wider spread for fullscreen
+  const SCALAR = 1.08;       // particle size multiplier
 
   const groups = [
-    { left:  { x: 0.22, y: 0.62 }, right: { x: 0.78, y: 0.62 } },
-    { left:  { x: 0.30, y: 0.58 }, right: { x: 0.70, y: 0.58 } },
-    { left:  { x: 0.25, y: 0.56 }, right: { x: 0.75, y: 0.56 } }
+    { left:  { x: 0.18, y: 0.60 }, right: { x: 0.82, y: 0.60 } },
+    { left:  { x: 0.28, y: 0.56 }, right: { x: 0.72, y: 0.56 } },
+    { left:  { x: 0.22, y: 0.52 }, right: { x: 0.78, y: 0.52 } }
   ];
 
   for(let i=0;i<POPS;i++){
     setTimeout(()=>{
       const g = groups[i % groups.length];
-      // Two simultaneous bursts for this pop
+      // two simultaneous bursts for this pop (left & right)
       c({ particleCount: COUNT, startVelocity: VEL, spread: SPREAD, origin: g.left,  scalar: SCALAR, zIndex:200 });
       c({ particleCount: COUNT, startVelocity: VEL, spread: SPREAD, origin: g.right, scalar: SCALAR, zIndex:200 });
     }, i * DELAY);
   }
 
-  // trailing stream for smooth fall
-  const duration = 1000; // ms
+  // trailing stream for smooth, full-screen fall
+  const duration = 1100; // ms
   const end = Date.now() + duration;
   (function frame(){
-    c({ particleCount: 10, spread: 85, startVelocity: 44, gravity: 1.0, ticks: 240, scalar: 0.95, origin: { y: 0 }, zIndex: 200 });
+    c({ particleCount: 12, spread: 90, startVelocity: 46, gravity: 1.0, ticks: 260, scalar: 1.0, origin: { y: 0 }, zIndex: 200 });
     if(Date.now() < end) requestAnimationFrame(frame);
   })();
  }
